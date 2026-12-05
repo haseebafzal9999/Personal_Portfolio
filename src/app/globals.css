@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #fffcf5;
+  --gold: #c8921f;
+  --sun: #f2b33d;
+  --navy: #14204a;
+  --line: rgba(20, 32, 74, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ivory);
+  color-scheme: light;
+}
+
+body {
+  @apply bg-ivory text-ink font-sans antialiased;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  background-image:
+    radial-gradient(1100px 560px at 88% -8%, rgba(242, 179, 61, 0.2), transparent 62%),
+    radial-gradient(900px 520px at -8% 32%, rgba(200, 146, 31, 0.1), transparent 62%),
+    radial-gradient(800px 500px at 60% 88%, rgba(20, 32, 74, 0.06), transparent 62%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(242, 179, 61, 0.5);
+  color: #14204a;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display tracking-tight;
+}
+
+*:focus-visible {
+  @apply outline-none ring-2 ring-gold ring-offset-2 ring-offset-ivory;
+}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #fffcf5; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c8921f, #f2b33d);
+  border-radius: 999px;
+  border: 2px solid #fffcf5;
+}
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* ---------- Utilities ---------- */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  .grad-text {
+    background: linear-gradient(100deg, #8f6410 0%, #c8921f 35%, #f2b33d 55%, #c8921f 80%, #8f6410 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 8s linear infinite;
+  }
+
+  .grad-text-static {
+    background: linear-gradient(100deg, #8f6410, #c8921f 60%, #e0a028);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(20, 32, 74, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 14px 44px -24px rgba(20, 32, 74, 0.28);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(20, 32, 74, 0.09);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow: 0 24px 70px -28px rgba(20, 32, 74, 0.35);
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgba(200, 146, 31, 0.5), transparent);
+    height: 1px;
+  }
+
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+}
+
+/* ---------- Background grid / dots ---------- */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(20, 32, 74, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 32, 74, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 85%);
+}
+
+.bg-dots {
+  background-image: radial-gradient(rgba(20, 32, 74, 0.2) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Animated gold border ---------- */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.neon-border { position: relative; }
+.neon-border::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 0 55%, #c8921f 72%, #f2b33d 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes spin-angle { to { --angle: 360deg; } }
+
+/* ---------- Marquee ---------- */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee-left 45s linear infinite; will-change: transform; }
+.marquee-row:hover .marquee-track { animation-play-state: paused; }
+
+/* ---------- 3D cube ---------- */
+@keyframes cube-spin {
+  from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); }
+}
+.cube { animation: cube-spin 22s linear infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+
+/* ---------- Typing caret ---------- */
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.5ch;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.12em;
+  background: #c8921f;
+  animation: blink 1s steps(1) infinite;
+}
+
+html.page-hidden *,
+html.page-hidden *::before,
+html.page-hidden *::after {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Range slider ---------- */
+input[type="range"].prime-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c8921f var(--p, 50%), rgba(20, 32, 74, 0.12) var(--p, 50%));
+  outline: none;
+}
+input[type="range"].prime-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; border: 5px solid #c8921f;
+  box-shadow: 0 4px 14px rgba(200, 146, 31, 0.5);
+  cursor: pointer;
+}
+input[type="range"].prime-range::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; border: 5px solid #c8921f;
+  box-shadow: 0 4px 14px rgba(200, 146, 31, 0.5);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track, .cube { animation: none !important; }
+}
